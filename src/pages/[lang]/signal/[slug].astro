@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('signal');
+  return posts.map((post) => {
+    const [lang, slug] = post.id.split('/');
+    return { params: { lang, slug }, props: { post } };
+  });
+}
+
+const { lang } = Astro.params;
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={`${post.data.title} | Techshape`} lang={lang}>
+  <article class="max-w-2xl mx-auto px-page-margin-mobile py-section text-body-lg">
+    <h1 class="font-headline text-display-md mb-gutter-lg">{post.data.title}</h1>
+    <Content />
+  </article>
+</BaseLayout>

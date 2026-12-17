@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { langs } from '../../../i18n';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+
+const posts = (await getCollection('signal', (p) => p.id.startsWith(`${lang}/`)))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="The Signal | Techshape" lang={lang}>
+  <section class="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin py-section">
+    <h1 class="font-headline text-display-md mb-gutter-xl">The Signal</h1>
+    {posts.map((post) => (
+      <article class="border-t border-light-outline py-gutter-lg">
+        <p class="font-label text-label-md uppercase text-light-secondary">{post.data.category}</p>
+        <h2 class="font-headline text-headline-lg">
+          <a href={`/${lang}/signal/${post.id.split('/')[1]}/`}>{post.data.title}</a>
+        </h2>
+        <p class="text-body-lg">{post.data.summary}</p>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

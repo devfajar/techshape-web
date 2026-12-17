@@ -1,0 +1,20 @@
+---
+import "../../styles/global.css";
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Opening from '../../components/home/Opening.astro';
+import Signal from '../../components/home/Signal.astro';
+import TechIndex from '../../components/home/TechIndex.astro';
+import Perspective from '../../components/home/Perspective.astro';
+import Landscape from '../../components/home/Landscape.astro';
+import { langs } from '../../i18n';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+---
+<BaseLayout title="Techshape" lang={lang}>
+  <Opening />
+  <Signal />
+  <TechIndex />
+  <Perspective />
+  <Landscape />
+</BaseLayout>
