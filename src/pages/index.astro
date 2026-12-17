@@ -1,16 +1,16 @@
 ---
+import "../styles/global.css";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Opening from '../components/home/Opening.astro';
+import Signal from '../components/home/Signal.astro';
+import TechIndex from '../components/home/TechIndex.astro';
+import Perspective from '../components/home/Perspective.astro';
+import Landscape from '../components/home/Landscape.astro';
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Techshape">
+  <Opening />
+  <Signal />
+  <TechIndex />
+  <Perspective />
+  <Landscape />
+</BaseLayout>

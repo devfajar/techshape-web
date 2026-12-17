@@ -1,0 +1,39 @@
+---
+const nav = [
+  { href: '#signal', label: '01 The Signal' },
+  { href: '#perspective', label: '02 The Perspective' },
+  { href: '#index', label: '03 The Landscape' },
+];
+---
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline">
+  <div class="max-w-7xl mx-auto grid grid-cols-12 items-stretch">
+    <a href="/" class="col-span-4 lg:col-span-3 px-page-margin py-gutter-md border-r border-light-outline flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-3 h-3 bg-electric-lime border border-light-primary inline-block shrink-0" aria-hidden="true"></span>
+        <span class="font-display text-title-lg font-bold tracking-tight uppercase">
+          Tech<span class="font-editorial italic font-normal lowercase">shape</span>
+        </span>
+      </div>
+      <span class="font-label text-label-md uppercase text-light-on-surface-variant hidden xl:inline-block">SYS.02</span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="col-span-5 lg:col-span-6 px-gutter-lg py-gutter-md border-r border-light-outline flex items-center justify-between gap-gutter-md">
+      {nav.map((item) => (
+        <a href={item.href} class="font-label text-label-md uppercase hover:text-light-secondary transition-colors duration-state-change">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="col-span-3 px-page-margin py-gutter-md flex items-center justify-end gap-gutter-md">
+      <button type="button" aria-label="Search Techshape" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase hover:text-light-secondary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        <span class="hidden xl:inline">Search</span>
+      </button>
+      <div class="flex items-center border border-light-outline" role="group" aria-label="Language selector">
+        <button type="button" class="px-gutter-sm py-gutter-xs font-label text-label-md text-light-on-surface-variant">ID</button>
+        <button type="button" aria-pressed="true" class="px-gutter-sm py-gutter-xs font-label text-label-md bg-light-primary text-light-on-primary">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
